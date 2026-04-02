@@ -1,0 +1,38 @@
+# Default data settings
+data:
+    path_data      : '/home/rstoffels/Projects/XAI_RW_Tropics/Data'
+    start_year     : 1980
+    end_year       : 2025
+    months         : 'MJJAS'      # Extended summer months
+    input_var      : 'olr'        # Fields of the outgoing longwave radiation
+    region_bnds    : [30,-20]     # Latitude band bounds of the input fields, lat_max, lat_min
+    preprocessing  : 'raw'        # The preprocessing steps (raw or zonal/global_mean_removed)
+    smooth_window  : 0            # Timescale of smoothening, nr of days: ranging from 0 (no smoothing) to 7 days
+    target_var     : 'stream250'  # Fields of the streamfunction at 250 hPa
+    region         : 'USAtl'      # The region of interest (USAtl, US-Atlantic or EUAsia, Eurasia)
+    lag_days       : 10           # The lag (in number of days) between the inputs and outputs
+    train_ratio    : 0.8          # How much of the data (as fraction) should be used for training
+    val_ratio      : 0.1          # How much of the data (as fraction) should be used for validation
+    test_ratio     : 0.1          # How much of the data (as fraction) should be used for testing
+    class_handling : 'none'       # Whether to apply some class imbalance stategies
+    augmentations  : 'none'       # Whether to apply data augmentations
+    batch_size     : 4 
+
+# Hyperparameters and train settings
+# kernel_sizes are not needed because we adopt the VGG16 architecture (3x3 and 2x2)
+model: 
+    num_classes    : 3
+    freeze_layers  : 'all'
+    dropout_p      : 0.5
+    fc_layer_size  : 256
+    pool_lat       : 6    # No additional adaptive pooling
+    pool_lon       : 45   # No additional adaptive pooling
+
+train: 
+    loss_func      : 'cross_entropy'
+    optimizer      : 'adamw'
+    learning_rate  : 0.001
+    weight_decay   : 0.001
+    epochs         : 25
+    val_every      : 1
+    path_models    : '/home/rstoffels/Projects/XAI_RW_Tropics/Saved_Models'

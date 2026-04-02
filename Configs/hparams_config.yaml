@@ -1,0 +1,39 @@
+# Default settings
+method: random
+metric: 
+    name: val_loss
+    goal: minimize
+parameters:
+    data.lag_days:
+        distribution: int_uniform
+        min: 1
+        max: 21
+    data.class_handling:
+        values: ['none', 'oversample', 'undersample', 'weighted']
+    data.augmentations:
+        values: ['none', 'noise_scaling', 'noise_scaling_smoothing']
+    model.freeze_layers:
+        values: ['all', 24, 17, 10, 5, 0]
+    model.pool_lat:
+        values: [1, 2, 3, 6]      # If pool_lat = 6, full lat info is kept (no additional adaptive pooling)
+    model.pool_lon:
+        values: [5, 10, 20, 45]   # If pool_lon = 45, full lon info is kept (no additional adaptive pooling)
+    model.dropout_p: 
+        values: [0.2, 0.3, 0.4, 0.5]
+    model.fc_layer_size:
+        values: [128, 256, 512]   
+    train.optimizer: 
+        values: ['adam', 'adamw', 'sgd']
+    train.learning_rate:
+        distribution: log_uniform_values
+        min: 1e-5
+        max: 1e-2
+    train.weight_decay:
+        distribution: log_uniform_values
+        min: 1e-6
+        max: 1e-2
+
+    
+    
+    
+

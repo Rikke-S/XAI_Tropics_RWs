@@ -1,0 +1,26 @@
+wandb_version: 1
+
+data.augmentations:
+  value: noise_scaling_smoothing
+data.batch_size:
+  value: 8
+data.class_handling:
+  value: oversample
+data.lag_days:
+  value: 7
+model.dropout_p:
+  value: 0.5
+model.fc_layer_size:
+  value: 128
+model.freeze_layers:
+  value: 17
+model.pool_lat:
+  value: 1
+model.pool_lon:
+  value: 45
+train.learning_rate:
+  value: 0.0005046116710807618
+train.optimizer:
+  value: adamw
+train.weight_decay:
+  value: 1.0834510385629224e-06

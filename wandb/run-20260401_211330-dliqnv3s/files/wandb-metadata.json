@@ -1,0 +1,13 @@
+{
+  "os": "Linux-5.14.0-570.84.1.el9_6.x86_64-x86_64-with-glibc2.34",
+  "python": "CPython 3.11.11",
+  "startedAt": "2026-04-01T19:13:30.222305Z",
+  "program": "/gpfs/home6/rstoffels/Projects/XAI_RW_Tropics/run_sweep.py",
+  "codePath": "run_sweep.py",
+  "codePathLocal": "run_sweep.py",
+  "email": "r.stoffels@vu.nl",
+  "root": "/gpfs/home6/rstoffels/Projects/XAI_RW_Tropics",
+  "host": "gcn3.local.snellius.surf.nl",
+  "executable": "/gpfs/home6/rstoffels/env/venv_gpu/bin/python",
+  "writerId": "hr2vcaz6n0ad7ln3rsdvdy4ubzv44tvo"
+}

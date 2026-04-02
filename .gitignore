@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# HPC outputs
+*.out
+*.err
+slurm-*.out
+
+# Large data
+Data/
+*.nc
+
+# Logs
+*.log
+
+# Temporary
+tmp/
+
+# Models
+Saved_Models/
+*.pt
