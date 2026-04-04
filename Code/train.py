@@ -92,13 +92,13 @@ def train_eval_model(model, train_data_loader, val_data_loader, optimizer, loss_
                 torch.save({"true_labels": torch.cat(true_labels),
                             "preds_labels": torch.cat(preds_labels),
                             "probs_labels": torch.cat(probs_labels),
-                           }, f"{config['path_models']}/best_val_predictions_{wandb.run.id}.pt")
+                           }, f"{config['path_models']}/best_val_predictions.pt")
 
         # Log the metrics
         wandb.log(log_metrics, step=epoch)
     
     # Load best model after training
-    model_path = os.path.join(config['path_models'], f"best_model_{wandb.run.id}.pt")
+    model_path = os.path.join(config['path_models'], f"best_model.pt")
     load_model(model, model_path)
     print(f"Best Epoch: {best_epoch}, Accuracy of the best model: {best_val_acc:.4f}")
     return model, best_val_acc, best_epoch
