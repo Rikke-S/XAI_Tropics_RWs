@@ -151,6 +151,10 @@ def get_samples(config):
     inputs = xr.open_dataarray(os.path.join(config['path_data'], input_var.upper(), file_inputs))
     labels = xr.open_dataarray(os.path.join(config['path_data'], file_labels))
     
+    # Apply any smoothening to the inputs if required 
+    smooth_window = config['smooth_window']
+    inputs = apply_smoothening(inputs, smooth_window)
+    
     # Align the inputs and outputs based on the lag
     lag = config['lag_days']
     labels_shifted = labels.assign_coords(time = labels.time - np.timedelta64(lag, "D"))
@@ -162,6 +166,21 @@ def get_samples(config):
 
     return inputs_aligned, class_labels
 
+
+# Define a function that smoothens the data, using a multi-day centered rolling mean.
+def apply_smoothening(data, window_size):
+    # Don't apply any smoothening if the window-size is 0
+    if window_size == 0:
+        return data
+
+    data_smooth = data.groupby('time.year').map(calc_rolling_mean(days=window_size)).dropna(dim='time', how='any')
+    return data_smooth
+
+# Define a function to apply rolling mean within each group (year)
+def calc_rolling_mean(days):
+    def apply_rolling_mean(group):
+        return group.rolling(time=days, center=True).mean()
+    return apply_rolling_mean
 
 # Define a function that classifies the correlations based on a threshold
 def classify_corr(timeseries, threshold):

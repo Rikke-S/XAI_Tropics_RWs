@@ -4,6 +4,10 @@ metric:
     name: val_loss
     goal: minimize
 parameters:
+    data.preprocessing:
+        values: ['raw', 'zonal_mean_removed']
+    data.smooth_window:
+        values: [0, 3, 5, 7]
     data.lag_days:
         distribution: int_uniform
         min: 1
